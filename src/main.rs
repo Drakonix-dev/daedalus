@@ -6,11 +6,12 @@ use crate::{
     commands::{run, serve},
 };
 
-fn main() {
+#[tokio::main]
+async fn main() {
     let cli = Cli::from_args();
 
     match cli.command {
-        Command::Run(args) => run(args),
+        Command::Run(args) => run(args).await,
         Command::Serve(args) => serve(args),
     }
 }
